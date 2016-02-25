@@ -44,11 +44,8 @@ examples to illustrate the point:
   metadata such as who determined the value, the date and what data it
   was based on.
 
-The approximate size of the raw data on HPSS is currently:
-```
-hawaii       356k Files, 4.71 TB
-hawaii_new   641k Files, 8.36 TB
-```
+As of 25 February 2016, the raw data consisted of 5920 nightly tar files
+containing an aggregate 926646 files and 13.24 TB.
 
 
 ## 2. Pipeline definition
