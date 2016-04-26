@@ -78,6 +78,8 @@ Two DAG-based workflow systems of note are
 [FireWorks](http://pythonhosted.org/FireWorks/) and
 [Swift](http://swift-lang.org/). These are reportedly being officially
 supported at NERSC (see "pipeline backend" below).
+[Makeflow](http://ccl.cse.nd.edu/software/makeflow/) is another example, directly inspired by
+Make, but with the ability to target multiple backends, crucially including SLURM.
 
 Whichever format/tool we use, it should be minimal (easy for a human
 to understand) and relatively agnostic with respect to the
