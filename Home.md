@@ -81,6 +81,8 @@ supported at NERSC (see "pipeline backend" below).
 [Makeflow](http://ccl.cse.nd.edu/software/makeflow/) is another example, directly inspired by
 Make, but with the ability to target multiple backends, crucially including SLURM.
 
+[awesome-pipeline](https://github.com/pditommaso/awesome-pipeline) has a comprehensive listing of pipeline tools, including the above.
+
 Whichever format/tool we use, it should be minimal (easy for a human
 to understand) and relatively agnostic with respect to the
 backend. This will let us switch backends or even tools in the future
