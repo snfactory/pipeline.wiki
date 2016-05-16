@@ -19,6 +19,20 @@ This converts the CVS submodule (top-level directory) `Ccd`, creating a new git 
 I've realized that `git cvsimport` actually does a pretty bad job importing our CVS repositories. I noticed
 this after importing the `IFU/IFU_C_iolibs` CVS module into a git repository. What ended up being on the master branch was not the same as what you get with a simple `cvs checkout`. At least for some files on the master branch, there was a more recent commit on a different branch. With cvs checkout, you seem to get the most recent version of all files.
 
-From looking at [this post](http://gitolite.com/archived/cvs2git.html) it sounds like `git cvsimport` just doesn't work that well for anything more than a simple linear CVS repository. The post recommends the `cvs2git` (aka `cvs2svn`) tool. However, that tool requires access to the root CVS repository, which I've already requested from IN2P3 and was refused. They apparently have no mechanism for this.
+From looking at [this post](http://gitolite.com/archived/cvs2git.html) it sounds like `git cvsimport` just doesn't work that well for anything more than a simple linear CVS repository. The post recommends the `cvs2git` (aka `cvs2svn`) tool. However, that tool requires access to the root CVS repository, which I've already requested from IN2P3 and was refused. (They apparently have no mechanism for this.)
 
 At this point, it seems like I should just ditch the history, at least for `IFU_C_iolibs`. The full history doesn't seem to actually be in CVS anyway, because at some point the code was imported (simply copied) from a different project.
+
+
+### IFU I/O C library imported into git
+
+I'm starting with the `IFU_C_iolibs` code, because it is a dependency for the preprocessing code, which is the first step of the pipeline. I initially considered removing the dependency on `IFU_C_iolibs` in favor of just using raw `cfitsio` and `wcslib` calls. However, data structures from `IFU_C_iolibs` are integrated pretty deeply into the preprocessing codebase, so we do need `IFU_C_iolibs`, at least initially.
+
+As noted above, I decided to ditch CVS history: I created a new repository https://github.com/snfactory/ifuio and copied the code in. I made some changes in the process:
+
+- flattened the directory structure
+- use a simple `makefile` rather than Autotools (we'll see how well this works)
+- change cfitsio and wcslib includes from, e.g., `#include "fitsio.h"` to `#include <fitsio.h>` so that installed headers are used
+
+I did not import the code for reading and writing the "MIDAS" format. It doesn't seem to be used in preprocessing, so I hope we can do without it.
+
