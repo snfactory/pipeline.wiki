@@ -38,7 +38,7 @@ I did not import the code for reading and writing the "MIDAS" format. It doesn't
 
 ### Choosing a workflow tool for a prototype
 
-In working on integrating `cubefit` and `extract_star`, I thought it would be useful to use an existing workflow tool to run this specific (small) subsection of the pipeline at scale on NERSC. The idea is to start from calibrated cubes (brought over from CC) and run the `cubefit` and `extract_star` steps from that starting point. Then we could try integrating the two codes and compare the full output of the un-integrated and integrated codes. I brought the calibrated cubes over to NERSC under `$SNFACTRY/processing/0203-CABALLO/cubes-cal`
+In working on integrating `cubefit` and `extract_star`, I thought it would be useful to use an existing workflow tool to run this specific (small) subsection of the pipeline at scale on NERSC. The idea is to start from calibrated cubes (brought over from CC) and run the `cubefit` and `extract_star` steps from that starting point. Then we could try integrating the two codes and compare the full output of the un-integrated and integrated codes. I brought the calibrated cubes over to NERSC under `[...]/processing/0203-CABALLO/cubes-cal-corr/YY/DDD/...`
 
 There are *many* available tools (see, e.g., https://github.com/pditommaso/awesome-pipeline). I've read and played around with a few:
 
