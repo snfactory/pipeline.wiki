@@ -46,4 +46,4 @@ There are *many* available tools (see, e.g., https://github.com/pditommaso/aweso
 
 - [Nextflow](http://nextflow.io): Also targets slurm and has a relatively compact DSL for specifying the workflow, with pattern matching features. Has the concept of "channels" for intermediate data between steps (not clear if there is a way to specify that you want to keep some of these data). However, it crashed the first time I tried using it on edison and cori on their examples. Probably a missing Java library?
 
-- [Common Workflow Language](http://commonwl.org)
+- [Common Workflow Language](http://commonwl.org): Sounds like a good idea (to have a common language), but the actual language is incredibly verbose. By their own example, [the equivalent of an 8-line makefile becomes over 80 lines long](https://github.com/common-workflow-language/workflows/tree/master/workflows/compile).
