@@ -36,3 +36,14 @@ As noted above, I decided to ditch CVS history: I created a new repository https
 
 I did not import the code for reading and writing the "MIDAS" format. It doesn't seem to be used in preprocessing, so I hope we can do without it.
 
+### Choosing a workflow tool for a prototype
+
+In working on integrating `cubefit` and `extract_star`, I thought it would be useful to use an existing workflow tool to run this specific (small) subsection of the pipeline at scale on NERSC. The idea is to start from calibrated cubes (brought over from CC) and run the `cubefit` and `extract_star` steps from that starting point. Then we could try integrating the two codes and compare the full output of the un-integrated and integrated codes. I brought the calibrated cubes over to NERSC under `$SNFACTRY/processing/0203-CABALLO/cubes-cal`
+
+There are *many* available tools (see, e.g., https://github.com/pditommaso/awesome-pipeline). I've read and played around with a few:
+
+- [Makeflow](http://ccl.cse.nd.edu/software/makeflow/): Appealing because it has make-inspired syntax, and targets SLURM (among other backends). However, the language doesn't support pattern matching rules, meaning that each concrete file rule needs to be written out separately. The website recommends that you can use "your favorite scripting language" to generate the makeflow file in cases where you have a lot of similar files. However, this seems to me to defeat the purpose: Essentially I have to come up with my own front-end language and also write a translator to the makeflow language. At that point, makeflow is only a SLURM scheduler for a given DAG. OK, but maybe there's something better.
+
+- [Nextflow](http://nextflow.io): Also targets slurm and has a relatively compact DSL for specifying the workflow, with pattern matching features. Has the concept of "channels" for intermediate data between steps (not clear if there is a way to specify that you want to keep some of these data). However, it crashed the first time I tried using it on edison and cori on their examples. Probably a missing Java library?
+
+- [Common Workflow Language](http://commonwl.org)
