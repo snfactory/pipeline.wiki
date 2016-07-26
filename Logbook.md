@@ -52,5 +52,14 @@ There are *many* available tools (see, e.g., https://github.com/pditommaso/aweso
 
 - [Tigres](http://tigres.lbl.gov): Questions and Notes: (1) Does it use cached file products by default? I can't tell by reading the docs. (2) Open source but development is still not open. Why not? (3) The SLURM backend looks overly simple (I think it is just one sbatch command per task).
 
-- Make: make v4.0 (available on Cori, but not Edison which has v3.81) has the ability to use a custom "shell" to run each task, and this can be set to `srun`. I tried a [simple example](http://plindenbaum.blogspot.com/2014/09/parallelizing-gnu-make-4-in-slurm.html) and it seemed to work. However, I got a lot of messages from `srun` in the log, such as `srun: Job step creation temporarily disabled, retrying` and
-`srun: Job step created`. I suspect this might be due to too many srun commands (too small tasks).
+- Make: make v4.0 (available on Cori, but not Edison which has v3.81) has the ability to use a custom "shell" to run each task, and this can be set to `srun`. I tried a [simple example](http://plindenbaum.blogspot.com/2014/09/parallelizing-gnu-make-4-in-slurm.html) and it seemed to work. However, I got a lot of messages from `srun` in the log, such as `srun: Job step creation temporarily disabled, retrying` and `srun: Job step created`. This seems to be due to too many srun commands in too short a time frame. This would be a problem running at very large scale when starting with a very parallel step.
+
+The short answer: so far I don't really like any available tools. The Cori nodes have 32 cores and 128 GB memory. For testing cubefit/extractstar, I might just use a single Cori node and use Make with `make -j 32`.
+
+### Where does the information in the DB come from?
+
+With all raw data in hand and the `preprocess` code compiling, I'm starting from the beginning of the existing pipeline with the step `plan_file_quality`. It adds some information to the headers of the raw FITS files and then runs `preprocess`. The extra header information comes from the database (the `Target`, `Run`, `Exposure` and `Pose` tables). But where does this data originate?
+
+- In `snf_db_make` step, `Meteo.py` reads weather data and writes a shelve file `cfht-wx.YYYY.pdb` in the same directory as the raw weather data files.
+
+- In `snf_db_make` step, `SnfUpdate.py` puts a bunch of log files together and calls the `SnfData` class constructor, which calls `SnfRead()` on that file.
