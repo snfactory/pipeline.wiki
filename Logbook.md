@@ -56,7 +56,7 @@ There are *many* available tools (see, e.g., https://github.com/pditommaso/aweso
 
 The short answer: so far I don't really like any available tools. The Cori nodes have 32 cores and 128 GB memory. For testing cubefit/extractstar, I might just use a single Cori node and use Make with `make -j 32`.
 
-### Where does the information in the DB come from?
+### Getting the extra information contained in the current DB
 
 With all raw data in hand and the `preprocess` code compiling, I'm starting from the beginning of the existing pipeline with the step `plan_file_quality`. It adds some information to the headers of the raw FITS files and then runs `preprocess`. The extra header information comes from the database (the `Target`, `Run`, `Exposure` and `Pose` tables). This data seems to mostly originate from log files, which are parsed in `SnfRun.py` by the constructors of the classes `SnfTarget`, `SnfRun`, `SnfExp` and `SnfPose`. (The full chain is: `SnfUpdate.py` calls `SnfData()` which calls `SnfRead()` which calls the constructors). This all happens in the `snf_db_make` step of the pipeline.
 
