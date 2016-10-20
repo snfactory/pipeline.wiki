@@ -64,21 +64,4 @@ So, to run preprocess, we need at least some (about 25 keywords worth) data from
 
 ### Installing pipeline components at NERSC
 
-Cubefit requires pyFFTW, which requires FFTW. On edison,
-
-```
-module swap PrgEnv-intel PrgEnv-gnu  # not sure if this is necessary?
-module load gcc  # non-ancient gcc
-module load fftw   # for pyfftw
-module load python/3.5-anaconda
-```
-
-makes FFTW available. Then, one *should* be able to install pyfftw in a user directory via
-
-```
-export LDFLAGS="-L$FFTW_DIR"
-export CFLAGS="-I$FFTW_INC"
-pip install --prefix=~/.local/edison pyfftw
-```
-
-However this is not currently working because pyfftw links to the `fftw3l` and `fftw3l_threads` libraries, and these don't seem to be built in the fftw module on edison.
+I'm using my own miniconda install, so that I can install packages like pyfftw from conda-forge.
