@@ -67,7 +67,7 @@ So, to run preprocess, we need at least some (about 25 keywords worth) data from
 Cubefit requires pyFFTW, which requires FFTW. On edison,
 
 ```
-module swap PrgEnv-intel PrgEnv-gnu  # not sure if this is necessary
+module swap PrgEnv-intel PrgEnv-gnu  # not sure if this is necessary?
 module load gcc  # non-ancient gcc
 module load fftw   # for pyfftw
 module load python/3.5-anaconda
@@ -81,4 +81,4 @@ export CFLAGS="-I$FFTW_INC"
 pip install --prefix=~/.local/edison pyfftw
 ```
 
-However this is not currently working because pyfftw links to the `fftw3l` and `ffw3l_threads` librarires, and these don't seem to be built in the fftw module on edison.
+However this is not currently working because pyfftw links to the `fftw3l` and `fftw3l_threads` libraries, and these don't seem to be built in the fftw module on edison.
