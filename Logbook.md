@@ -61,3 +61,24 @@ The short answer: so far I don't really like any available tools. The Cori nodes
 With all raw data in hand and the `preprocess` code compiling, I'm starting from the beginning of the existing pipeline with the step `plan_file_quality`. It adds some information to the headers of the raw FITS files and then runs `preprocess`. The extra header information comes from the database (the `Target`, `Run`, `Exposure` and `Pose` tables). This data seems to mostly originate from log files, which are parsed in `SnfRun.py` by the constructors of the classes `SnfTarget`, `SnfRun`, `SnfExp` and `SnfPose`. (The full chain is: `SnfUpdate.py` calls `SnfData()` which calls `SnfRead()` which calls the constructors). This all happens in the `snf_db_make` step of the pipeline.
 
 So, to run preprocess, we need at least some (about 25 keywords worth) data from these database tables. I could try to skip the database, and just generate the headers directly from the log files. But there are a lot of subtle details and hacks in the log file-parsing code. So to start out, I'm going to try regenerating these tables in an sqlite3 database, starting from the existing code in `SnfRun.py`. Later, I can decide whether the database step is really needed. This will additionally give me a better idea of the structure of the Run/Exp/Pose/Target tables. I'm creating a Python package `snfpipe` in this repo that will contain at least the log-parsing, db-filling code.
+
+### Installing pipeline components at NERSC
+
+Cubefit requires pyFFTW, which requires FFTW. On edison,
+
+```
+module swap PrgEnv-intel PrgEnv-gnu  # not sure if this is necessary
+module load gcc  # non-ancient gcc
+module load fftw   # for pyfftw
+module load python/3.5-anaconda
+```
+
+makes FFTW available. Then, one *should* be able to install pyfftw in a user directory via
+
+```
+export LDFLAGS="-L$FFTW_DIR"
+export CFLAGS="-I$FFTW_INC"
+pip install --prefix=~/.local/edison pyfftw
+```
+
+However this is not currently working because pyfftw links to the `fftw3l` and `ffw3l_threads` librarires, and these don't seem to be built in the fftw module on edison.
