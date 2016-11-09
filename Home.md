@@ -119,6 +119,15 @@ efforts and expertise so as not to re-invent the wheel. Also, we
 should first have a complete working pipeline in some existing
 workflow system. This will allow us to better understand our needs.
 
+### Ease of debugging
+
+It should be easy to try running subsets of the analysis (even down to single
+executable command) with the ability to immediately throw away the results if
+wished. This is something the current pipeline fails at in a few ways:
+
+- The step granularity is large (the `plan_[...].py` scripts produce qsub scripts that have many commands).
+- The system is assumed to run on a cluster, forcing one to go through the overhead of the queue system, even for small steps.
+- The fact that everything is saved in a database (even if tests can be segregated under a different run id) is a mental block to trying things out. (Compare the ease of `git branch foo` and `git branch -D foo` for trying out code changes in git.)
 
 ## 3. Pipeline backend
 
