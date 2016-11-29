@@ -24,6 +24,12 @@ This page tracks a rough mapping from the existing pipeline system to the new on
 
 - [ ] [`plan_file_quality`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-file-quality)
 
+- [ ] [`plan_cube_generation`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-cube-generation)
+
+- [ ] [`plan_extract_star`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-extract-star)
+
+- [ ] [`plan_multi_standard`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-multi-standard)
+
 - [ ] ...
 
 - [ ] ...
