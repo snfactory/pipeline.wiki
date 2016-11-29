@@ -23,3 +23,7 @@ This page tracks a rough mapping from the existing pipeline system to the new on
 - [ ] [`plan_synthetic_arcs`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-synthetic-arcs)
 
 - [ ] [`plan_file_quality`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-file-quality)
+
+- [ ] ...
+
+- [ ] ...
