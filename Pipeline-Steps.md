@@ -6,11 +6,11 @@ This page tracks a rough mapping from the existing pipeline system to the new on
 
       **New:** we're pulling data from the CC rather than the summit, so we skip a lot of this. The scripts `pull-raw-data` fetches a subset of data from CC, writing to the `/project` filesystem at NERSC. The scripts `archive-raw-images` and `archive-raw-logs` back that data up to the HPSS tape system.
 
-- [ ] [`snf_header`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#snf-header)
+- [x] [`snf_header`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#snf-header)
 
       **Old:** This step writes every keyword of every FITS file header (matching a certain pattern) to a `process_header` table in a Postgres database (user/host defined in `SnfDjangoMigr2.py`). Table columns are added as needed by the FITS header.
 
-      **New:**
+      **New:** The `sync-db` script synchronizes *select* keywords of every FITS file to a `rawimages` table in a SQLite3 database on `/project/.../processing/db/images.db`.
 
 - [ ] [`snf_db_make`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#snf-db-make)
 
