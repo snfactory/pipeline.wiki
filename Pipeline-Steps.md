@@ -4,13 +4,13 @@ This page tracks a rough mapping from the existing pipeline system to the new on
       
       **Old:** (Includes `export_sync`, `hsi_import` and `"summit cleaning"`)
 
-      **New:** we're pulling data from the CC rather than the summit, so we skip a lot of this. The scripts `pull-raw-data` fetches a subset of data from CC, writing to the `/project` filesystem at NERSC. The scripts `archive-raw-images` and `archive-raw-logs` back that data up to the HPSS tape system.
+      **New:** we're pulling data from the CC rather than the summit, so we skip a lot of this. The scripts `snf-pull-raw-data` fetches a subset of data from CC, writing to the `/project` filesystem at NERSC. The scripts `snf-archive-raw-images` and `snf-archive-raw-logs` back that data up to the HPSS tape system.
 
 - [x] [`snf_header`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#snf-header)
 
       **Old:** This step writes every keyword of every FITS file header (matching a certain pattern) to a `process_header` table in a Postgres database (user/host defined in `SnfDjangoMigr2.py`). Table columns are added as needed by the FITS header.
 
-      **New:** The `sync-db` script synchronizes *select* keywords of every FITS file to a `rawimages` table in a SQLite3 database on `/project/.../processing/db/images.db`.
+      **New:** The `snf-sync-db` script synchronizes *select* keywords of every FITS file to a `rawimages` table in a SQLite3 database on `/project/.../processing/db/images.db`.
 
 - [ ] [`snf_db_make`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#snf-db-make)
 
@@ -30,6 +30,24 @@ This page tracks a rough mapping from the existing pipeline system to the new on
 
 - [ ] [`plan_multi_standard`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-multi-standard)
 
-- [ ] ...
+- [ ] [`plan_photometric_ratios` A](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-photometric-ratios-a)
 
-- [ ] ...
+- [ ] [`plan_photometric_ratios` B](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-photometric-ratios-b)
+
+- [ ] [`tabphotometricity`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#tabphotometricity)
+
+- [ ] [`plan_flux_solution`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-flux-solution)
+
+- [ ] [`plan_flux_calibration`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-flux-calibration)
+
+- [ ] [`plan_gs_psf`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-gs-psf)
+
+- [ ] [`plan_cubefit`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-cubefit)
+
+- [ ] [`plan_analyse_timeseries`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#plan-analyse-timeseries)
+
+- [ ] [`study_flux_quality`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#study-flux-quality)
+
+- [ ] [`update_idr_config`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#update-idr-config)
+
+- [ ] [`build_idr`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#build-idr)
