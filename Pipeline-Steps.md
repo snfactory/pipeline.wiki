@@ -14,6 +14,11 @@ This page tracks a rough mapping from the existing pipeline system to the new on
 
 - [ ] [`snf_db_make`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#snf-db-make)
 
+      **Old:** `Meteo` and `FetchIAUC` get external weather and supernova metadata and do some data munging.  
+      **New:** `snf-pull-raw-weather-and-iauc` fetches to `/project/.../raw/[weather,iauc]`; no data munging.
+
+      **Old:** `SnfUpdate` reads log files for Run, Exposure, Pose information.     
+
 - [ ] [`snf_db_fill`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#snf-db-fill)
 
 - [ ] [`SyncTarget.py`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#synctarget-py)
