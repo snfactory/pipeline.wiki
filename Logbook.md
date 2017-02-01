@@ -65,3 +65,16 @@ So, to run preprocess, we need at least some (about 25 keywords worth) data from
 ### Installing pipeline components at NERSC
 
 I'm using my own miniconda install, so that I can install packages like pyfftw from conda-forge.
+
+## A new approach: Run existing pipeline at NERSC
+
+After some discussion, it seemed worthwhile to at least *try* running the pipeline as is at NERSC, for the following reasons:
+
+- The current "re-write" approach is proving to be a large amount of code to review; perhaps too much.
+- It may be a shorter path to running reliably in an environment we have better control and understanding of.
+- The attempt might be informative for the more ambitious pipeline re-write.
+
+### Stand up database
+
+The Postgres database is central to the pipeline, so the first thing to do is to set that up at NERSC. NERSC provides database instances, including Postgres. My approach is to mirror the database schema from CC, but not
+copy any of the data. The schema can be dumped with the `pg_dump` utility. However, there is a version mis-match between client tools such as `pg_dump` and the Postgres server that prevents `pg_dump` from running.
