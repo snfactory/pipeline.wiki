@@ -79,4 +79,9 @@ After some discussion, it seemed worthwhile to at least *try* running the pipeli
 The Postgres database is central to the pipeline, so the first thing to do is to set that up at NERSC. NERSC provides database instances, including Postgres. My approach is to mirror the database schema from CC, but not
 copy any of the data. The schema can be dumped with the `pg_dump` utility. However, there is a version mis-match between client tools such as `pg_dump` and the Postgres server that prevents `pg_dump` from running.
 
-**Update:** it looks like the Django code in the snfactory CVS repository that defines the models may be able to set up the database. It's a little unclear though because the code uses django v0.97-pre, which is no longer available and no longer has any documentation on the web. I'm going to have to copy the installed version of django at CC directly, rather than using a proper installation process.
+**Update:** it looks like the Django code in the snfactory CVS repository that defines the models may be able to set up the database. It's a little unclear though because the code uses django v0.97-pre, which is no longer available and no longer has any documentation on the web.
+
+### Install code
+
+- **Python, numpy, scipy** Conda Python 2.7 environment in `~/.conda` called `snf-legacy`.
+- **django** Copied installed version from Python site-packages directory at CC to `~/src/django` (for now). Pointed `django.pth` file in conda environment to it.
