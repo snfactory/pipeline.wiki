@@ -1,0 +1,9 @@
+- NAG dependency
+- preprocess + ifuio: get git versions running
+- plan refactor: jobs submitting jobs
+- cubefit plan (is it actually a problem still?)
+- tiger format (?)
+- move hard-coded paths to environment variables (all over)
+- `try ... except` statements (all over)
+- move code to git repositories
+- PBS specific stuff (how much is there?)
