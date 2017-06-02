@@ -2,22 +2,22 @@ This page tracks a rough mapping from the existing pipeline system to the new on
 
 - [x] [Data transfer and summit cleaning](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#data-transfer-and-summit-cleaning)  
       
-      **Old:** (Includes `export_sync`, `hsi_import` and `"summit cleaning"`)
+  **Old:** (Includes `export_sync`, `hsi_import` and `"summit cleaning"`)
 
-      **New:** we're pulling data from the CC rather than the summit, so we skip a lot of this. The scripts `snf-pull-raw-data` fetches a subset of data from CC, writing to the `/project` filesystem at NERSC. The scripts `snf-archive-raw-images` and `snf-archive-raw-logs` back that data up to the HPSS tape system.
+  **New:** we're pulling data from the CC rather than the summit, so we skip a lot of this. The scripts `snf-pull-raw-data` fetches a subset of data from CC, writing to the `/project` filesystem at NERSC. The scripts `snf-archive-raw-images` and `snf-archive-raw-logs` back that data up to the HPSS tape system.
 
 - [x] [`snf_header`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#snf-header)
 
-      **Old:** This step writes every keyword of every FITS file header (matching a certain pattern) to a `process_header` table in a Postgres database (user/host defined in `SnfDjangoMigr2.py`). Table columns are added as needed by the FITS header.
+  **Old:** This step writes every keyword of every FITS file header (matching a certain pattern) to a `process_header` table in a Postgres database (user/host defined in `SnfDjangoMigr2.py`). Table columns are added as needed by the FITS header.
 
-      **New:** The `snf-sync-db` script synchronizes *select* keywords of every FITS file to a `rawimages` table in a SQLite3 database on `/project/.../processing/db/images.db`.
+  **New:** The `snf-sync-db` script synchronizes *select* keywords of every FITS file to a `rawimages` table in a SQLite3 database on `/project/.../processing/db/images.db`.
 
 - [ ] [`snf_db_make`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#snf-db-make)
 
-      **Old:** `Meteo` and `FetchIAUC` get external weather and supernova metadata and do some data munging.  
-      **New:** `snf-pull-raw-weather-and-iauc` fetches to `/project/.../raw/[weather,iauc]`; no data munging.
+  **Old:** `Meteo` and `FetchIAUC` get external weather and supernova metadata and do some data munging.  
+  **New:** `snf-pull-raw-weather-and-iauc` fetches to `/project/.../raw/[weather,iauc]`; no data munging.
 
-      **Old:** `SnfUpdate` reads log files for Run, Exposure, Pose information.     
+  **Old:** `SnfUpdate` reads log files for Run, Exposure, Pose information.     
 
 - [ ] [`snf_db_fill`](http://snovae.in2p3.fr/snprod/doc/SNfCodeDoc.html#snf-db-fill)
 
