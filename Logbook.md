@@ -97,6 +97,41 @@ How is the current software stack "installed" at CC? For Python code, it seems t
 
 - `.../throng/.../lib/python2.7/site-packages`: external stuff, such as fitsio, PyFFTW, numpy, scipy, pyfits, matplotlib, and hacked in django 0.97.
 
+### Using a conda environment to install code
+
+Rather than using `PYTHONPATH`, it would be nice to install all the code into a single location. conda seems like an appropriate tool for this, as it has the ability to install any software (not just Python) and manage multiple environments. One could name the conda environments by the processing tag,
+such as `snf-02-03`. Following are some commands to set up a conda environment with some of the dependencies.
+The `build_*` scripts in the CVS repository sometimes do similar things but
+are too specific to the environment at CC to be used directly.
+
+```bash
+TAG=snf-02-03
+
+# create environment and switch to it
+conda create -n $TAG python=2.7
+source activate $TAG
+
+# conda and pip packages
+conda install numpy scipy matplotlib=1.5
+conda install -c openastronomy fitsio
+conda install -c conda-forge pyfftw
+pip install pyfits==3.1.2
+
+# download and patch old django
+# (patch prevents md5 deprecation warning)
+wget "http://snfactory.in2p3.fr/soft/PackageArchive/snf_django_svn_01.tar.gz"
+tar -xzf snf_django_svn_01.tar.gz
+rm snf_django_svn_01.tar.gz
+
+wget "http://snfactory.in2p3.fr/soft/PackageArchive/django_hashlib.diff"
+cd snf_django_svn_01; patch -p1 < ../django_hashlib.diff; cd ..
+rm django_hashlib.diff
+
+# install patched django into conda env by copying it to site-packages.
+cp -r snf_django_svn_01/django $HOME/.conda/envs/$TAG/lib/python2.7/site-packages
+rm -rf snf_django_svn_01
+```
+
 
 ### Setting up the database at NERSC
 
