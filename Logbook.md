@@ -62,6 +62,44 @@ With all raw data in hand and the `preprocess` code compiling, I'm starting from
 
 So, to run preprocess, we need at least some (about 25 keywords worth) data from these database tables. I could try to skip the database, and just generate the headers directly from the log files. But there are a lot of subtle details and hacks in the log file-parsing code. So to start out, I'm going to try regenerating these tables in an sqlite3 database, starting from the existing code in `SnfRun.py`. Later, I can decide whether the database step is really needed. This will additionally give me a better idea of the structure of the Run/Exp/Pose/Target tables. I'm creating a Python package `snfpipe` in this repo that will contain at least the log-parsing, db-filling code.
 
-### Installing pipeline components at NERSC
 
-I'm using my own miniconda install, so that I can install packages like pyfftw from conda-forge.
+### A different approach: running the existing (suboptimal) pipeline at NERSC
+
+Given how big an effort it is to do a full rewrite of the pipeline, we wanted to look at what it would take to simply install all the current pipeline software and database at NERSC and run there. The benefit would mainly be that NERSC has better user support and doesn't have the (frankly insane) "czar" system.
+
+Possible roadblocks:
+
+1. Installing all the software:
+   - For the Python code, this consists of determining all the Python code that is being used at CC. We could literally do the same thing as at CC: get the code to NERSC in a haphazard way and just add paths to the `PYTHONPATH` environment variable. But it would be nicer to actually install all the production code into a consistent virtual environment (or similar), instead of having it scattered all about. My idea so far was to use a conda environment to install everything (Python and not-Python) in a self-contained manner.
+   - For compiled code, it is unclear if some code will compile at NERSC (32 bit vs 64 bit issues), but presumably we can do the same as at CC and compile everything in 32 bit compatibility mode. Still, if `configure; make` doesn't just work, there could be digging required.
+
+2. Everything in the current pipeline assumes that PBS/Torque (I think) is the queue-managing software, but NERSC uses SLURM. For example, The `plan_*.py` scripts write batch job scripts with `#PBS` comments to specify job options, but SLURM uses `#SBATCH`. Some of the actual options may be different. The higher-level scripts that run `plan_*.py` scripts *probably* assume the calls are `qsub`, not `srun`. But I'd have to check.
+
+3. One part of the pipeline (I forget which) I *think* submits jobs from a job running on the cluster. NERSC may have guards against this or get mad about it. Or they may not.
+
+4. One would have to set up the django front-end webserver to run on the NERSC science gateways in order to see the processing output on the web. This isn't necessarily a stumbling block, but is one more thing for someone to learn.
+
+### Understanding Python production software environment at CC
+
+How is the current software stack "installed" at CC? For Python code, it seems to be largely by adding paths to `snprod`'s `PYTHONPATH`, which includes:
+
+- `.../cubefit/lib/python2.7/site-packages`: Cubefit
+
+- `.../SNFactory/Tasks/SNF-02-03/Processing/database/django`: django site (`processing -> processing_095`, `www -> www_095`
+
+- `.../SNFactory/Tasks/SNF-02-03/lib/python/site-packages`: symlinks to "installed" python modules in `.../SNFactory/Tasks/SNF-02-03/[Processing,Calibration,IDR]`.
+
+- `.../SNFactory/Offline/SNF-02-03/lib/python`: Stuff installed with build script in `Offline`: Toolbox, Prospect, PySNIFS modules, several other modules.
+
+- `.../IFU/SNF-02-03/Snifs/user/bin`: A few random Python modules, such as `libExtinction.py`.
+
+- `.../throng/.../local/dislin-8.2/dislin/python`: python wrappers around dislin (appears to be in source code dir)
+
+- `.../throng/.../lib/python2.7/site-packages`: external stuff, such as fitsio, PyFFTW, numpy, scipy, pyfits, matplotlib, and hacked in django 0.97.
+
+
+### Setting up the database at NERSC
+
+The Postgres database is central to the pipeline, so we need to set that up at NERSC. The general approach is to mirror the database schema from CC, but not copy any of the data. **There is now an (empty) `snfactry` postgres database running at NERSC.** The Django code in the snfactory CVS repository that defines the models may be able to set up the database. The `SNFactory/Tasks/build_tasks` script has the ability to initialize the database via django. It also can "optimize" it (adding some indicies) and fill it.
+
+
