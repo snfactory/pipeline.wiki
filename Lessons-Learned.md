@@ -1,4 +1,4 @@
-Lessons learned are "experiences distilled from a project that should be actively taken into account in future projects." In this case, what did we learn from the Factory Pipeline that we can apply to a future pipeline like WFIRST?
+What did we learn from the Factory Pipeline that we can apply to a future pipeline like WFIRST?
 
 ----
 
