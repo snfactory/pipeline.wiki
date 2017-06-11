@@ -138,3 +138,8 @@ rm -rf snf_django_svn_01
 The Postgres database is central to the pipeline, so we need to set that up at NERSC. The general approach is to mirror the database schema from CC, but not copy any of the data. **There is now an (empty) `snfactry` postgres database running at NERSC.** The Django code in the snfactory CVS repository that defines the models may be able to set up the database. The `SNFactory/Tasks/build_tasks` script has the ability to initialize the database via django. It also can "optimize" it (adding some indicies) and fill it.
 
 
+### Converting `SNFactory/Tasks/processing` CVS module to git
+
+Based on discussion with Saul and Greg, one useful thing will be to convert more of the CVS repository to git. In short, this will be useful because it will make it easier to (1) change the build/install scripts to be more sane and (2) work on changing code and testing it locally. To this end, I started looking at converting stuff in `SNFactory/Tasks`, which is used in most (if not all) steps of the pipeline.
+
+What is the right unit to split into a git repo? All of `SNFactory/Tasks` is 1.3G, which is too big for a git repo. It includes a lot of stuff we don't want or need, like DDT. Most of the stuff that actually gets installed is in `SNFactory/Tasks/Processing`, so I think it makes sense to git-ize that. 
