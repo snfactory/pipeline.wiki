@@ -142,4 +142,6 @@ The Postgres database is central to the pipeline, so we need to set that up at N
 
 Based on discussion with Saul and Greg, one useful thing will be to convert more of the CVS repository to git. In short, this will be useful because it will make it easier to (1) change the build/install scripts to be more sane and (2) work on changing code and testing it locally. To this end, I started looking at converting stuff in `SNFactory/Tasks`, which is used in most (if not all) steps of the pipeline.
 
-What is the right unit to split into a git repo? All of `SNFactory/Tasks` is 1.3G, which is too big for a git repo. It includes a lot of stuff we don't want or need, like DDT. Most of the stuff that actually gets installed is in `SNFactory/Tasks/Processing`, so I think it makes sense to git-ize that. 
+What is the right unit to split into a git repo? All of `SNFactory/Tasks` is 1.3G, which is too big for a git repo. It includes a lot of stuff we don't want or need, like DDT. Most of the stuff that actually gets installed is in `SNFactory/Tasks/Processing`, so I think it makes sense to git-ize that.
+
+Unfortunately, I can't make the repo public immediately because there might be passwords stored in code (particularly in the DB part of the code), or even in the CVS history. We need to ask around to make sure there are not passwords that are still in use, or read the code pretty exhaustively. :frowning_face: 
